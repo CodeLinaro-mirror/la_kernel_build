@@ -494,33 +494,14 @@ if [[ "$MXR_KERNEL" == "1" ]]; then
   echo "  cleaning up kernel_platform tree for Android"
   echo "MXR_KERNEL is enabled"
 #Compile kernel by default as there is no Kernel SI.
- cd "${ROOT_DIR}"
- case "${LUNCH_TARGET}" in
-   arrow*)
-     BUILD_SCRIPT="./build_arrow.sh"
-     ;;
-   harriet*)
-     BUILD_SCRIPT="./build_harriet.sh"
-     ;;
-   alba*)
-     BUILD_SCRIPT="./build_harriet.sh"
-     ;;
-   *)
-     echo "Unknown lunch target: ${LUNCH_TARGET}" 1>&2
-     exit 1
-     ;;
- esac
- echo " Compiling ${BUILD_SCRIPT}.."
- "${BUILD_SCRIPT}" ${LTO_KBUILD_ARG:+"$LTO_KBUILD_ARG"}
-  echo "edk2 compilation"
-  echo "Build ABL via Bazel"
-./tools/bazel run --lto=thin //msm-kernel:neo-la_consolidate_abl_dist
-
- KERNEL_OUT_DIR="$(find out/ -maxdepth 1 -type d -name "android*")"
- KERNEL_OUT_DEVICE_NAME="$(echo "${KERNEL_OUT_DIR}" | cut -d'/' -f2)"
- mkdir -p "${ANDROID_KERNEL_OUT}/${KERNEL_OUT_DEVICE_NAME}"
- TARGET_KERNEL_OUT_DIR="${KERNEL_OUT_DIR}/android"
- cp -rf "${TARGET_KERNEL_OUT_DIR}"/* "${ANDROID_KERNEL_OUT}/${KERNEL_OUT_DEVICE_NAME}"
+# echo " Compiling build_${TARGET}.sh.."
+# cd "${ROOT_DIR}"
+# ./build_${KERNEL_TARGET}.sh $LTO_KBUILD_ARG
+# KERNEL_OUT_DIR="$(find out/ -maxdepth 1 -type d -name "android*")"
+# KERNEL_OUT_DEVICE_NAME="$(echo "${KERNEL_OUT_DIR}" | cut -d'/' -f2)"
+# mkdir -p "${ANDROID_KERNEL_OUT}/${KERNEL_OUT_DEVICE_NAME}"
+# TARGET_KERNEL_OUT_DIR="${KERNEL_OUT_DIR}/android"
+# cp -rf "${TARGET_KERNEL_OUT_DIR}"/* "${ANDROID_KERNEL_OUT}/${KERNEL_OUT_DEVICE_NAME}"
 
 set -x
 find "${ROOT_DIR}" \( -name Android.mk -o -name Android.bp \) \
